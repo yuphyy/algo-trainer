@@ -5,8 +5,7 @@ import java.util.Arrays;
 
 public class TripletSum {
 
-    /**
-     *
+    /*
      * Находит сумму трех элементов, соответсвующую условию target
      * Работаем с двумя указателями, сложность O(n^2)
      * Сперва сортируем массив по возрастанию
@@ -17,10 +16,6 @@ public class TripletSum {
      * Доп проверки на дубли
      * Если текущий элемент равен с предыдущим - пропускаем
      * Избегаем нулей - 0, это разделитель
-     *
-     * @param nums
-     * @param target
-     * @return triplets
      */
     public static int[][] tripletSum(int[] nums, int target) {
         var triplets = new ArrayList<int[]>();
