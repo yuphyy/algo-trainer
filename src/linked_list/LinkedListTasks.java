@@ -2,26 +2,26 @@ package linked_list;
 
 public class LinkedListTasks {
 
+    /**
+     * Returns the middle node: for an even length, the second of the two middle nodes.
+     */
     public static ListNode findMiddle(ListNode head) {
+        var slow = head;
+        var fast = head;
 
-        var left = head;
-        var right = head;
-
-        while (right!= null) {
-            right = right.next.next;
-            left = left.next;
+        while (fast != null && fast.next != null) {
+            fast = fast.next.next;
+            slow = slow.next;
         }
 
-        return left;
+        return slow;
     }
 
     public static ListNode reverse(ListNode head) {
-
         ListNode prev = null;
-
         var current = head;
 
-        while(current != null){
+        while (current != null) {
             var tmp = current.next;
             current.next = prev;
             prev = current;
@@ -31,25 +31,21 @@ public class LinkedListTasks {
         return prev;
     }
 
-    public static boolean isPalindrom(ListNode head) {
-
-        var current = head;
-
-        var middle = findMiddle(current);
-        var reverse = reverse(middle);
+    /**
+     * Note: leaves the second half of the list reversed.
+     */
+    public static boolean isPalindrome(ListNode head) {
+        var reversedHalf = reverse(findMiddle(head));
 
         var firstPart = head;
-        var secondPart = reverse;
+        var secondPart = reversedHalf;
 
-        while(firstPart != null && secondPart != null) {
-            if(firstPart.val != secondPart.val) return false;
-            else {
-                firstPart = firstPart.next;
-                secondPart = secondPart.next;
-            }
+        while (secondPart != null) {
+            if (firstPart.val != secondPart.val) return false;
+            firstPart = firstPart.next;
+            secondPart = secondPart.next;
         }
         return true;
     }
-
 
 }

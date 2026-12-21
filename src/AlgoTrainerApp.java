@@ -5,5 +5,5 @@ void main() {
 
     ListNode head = new ListNode(1, new ListNode(2, new ListNode(1, new ListNode(2))));
 
-    System.out.println(LinkedListTasks.isPalindrom(head));
+    System.out.println(LinkedListTasks.isPalindrome(head));
 }
