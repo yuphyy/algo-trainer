@@ -4,6 +4,8 @@ import java.util.HashMap;
 
 public class TwoSum {
 
+    // решение уравнения видом nums[i] + nums[j] = target;
+    // nums[j] = target - nums[i]
     public static int[] twoSum(int[] nums, int target) {
 
         var subtrahend = new HashMap<Integer, Integer>();

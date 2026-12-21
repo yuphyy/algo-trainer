@@ -1,7 +1,9 @@
-import two_pointers.TripletSum;
+import linked_list.LinkedListTasks;
+import linked_list.ListNode;
 
 void main() {
 
-    var result = TripletSum.tripletSum(new int[]{-1,-2,-1,-3,0,2,1,3}, 0);
-    System.out.println(Arrays.deepToString(result));
+    ListNode head = new ListNode(1, new ListNode(2, new ListNode(1, new ListNode(2))));
+
+    System.out.println(LinkedListTasks.isPalindrom(head));
 }
