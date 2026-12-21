@@ -25,6 +25,9 @@ public class Sudoku {
 
                 if (value == 0) continue;
 
+                // в судоку допустимы только цифры от 1 до n (0 - пустая клетка)
+                if (value < 1 || value > n) return false;
+
                 var boxIndex = (i / boxSize) * boxSize + (j / boxSize);
 
                 if (!rows[i].add(value) || !columns[j].add(value) || !boxes[boxIndex].add(value))
