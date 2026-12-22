@@ -9,6 +9,7 @@ import two_pointers.SortedTwoSum;
 import two_pointers.TripletSum;
 
 import java.util.Arrays;
+import java.util.Random;
 
 /** Scratch verification of the review fixes + regression of untouched algorithms. Not part of the project. */
 public class ReviewCheck {
@@ -66,6 +67,24 @@ public class ReviewCheck {
         return head;
     }
 
+    /**
+     * Lexicographically sorted copy of a triplet list, so that comparisons ignore the order in which
+     * the triplets were found (the unsorted-based method returns them in discovery order).
+     */
+    static int[][] sortedTriplets(int[][] triplets) {
+        var copy = Arrays.stream(triplets).map(int[]::clone).toArray(int[][]::new);
+        Arrays.sort(copy, Arrays::compare);
+        return copy;
+    }
+
+    /** True when every triplet is ordered by ascending value. */
+    static boolean allAscending(int[][] triplets) {
+        for (var t : triplets) {
+            if (t.length != 3 || t[0] > t[1] || t[1] > t[2]) return false;
+        }
+        return true;
+    }
+
     public static void main(String[] args) {
         System.out.println("== maxSumOfSubArray (fixed) ==");
         check("[2,1,5,1,3,2] k=3", 9, SubArrayTasks.maxSumOfSubArray(new int[]{2, 1, 5, 1, 3, 2}, 3));
@@ -112,6 +131,75 @@ public class ReviewCheck {
         check("[-1,0,1,2,-1,-4] t=3", new int[][]{{0, 1, 2}}, TripletSum.tripletSum(new int[]{-1, 0, 1, 2, -1, -4}, 3));
         check("[-4,-1,-1,0,1,2] t=-5", new int[][]{{-4, -1, 0}}, TripletSum.tripletSum(new int[]{-4, -1, -1, 0, 1, 2}, -5));
         check("[MAX,MAX,1,0] t=MAX (overflow)", new int[][]{}, TripletSum.tripletSum(new int[]{Integer.MAX_VALUE, Integer.MAX_VALUE, 1, 0}, Integer.MAX_VALUE));
+
+        System.out.println("== TripletSum without sorting ==");
+        // пустые результаты; sortedTriplets снимает зависимость проверки от порядка троек
+        check("no sort [] t=0", new int[][]{}, sortedTriplets(TripletSum.tripletSumWithoutSorting(new int[]{}, 0)));
+        check("no sort [1,2] t=3", new int[][]{}, sortedTriplets(TripletSum.tripletSumWithoutSorting(new int[]{1, 2}, 3)));
+        check("no sort [0,3] t=6 (element twice -> none)", new int[][]{}, sortedTriplets(TripletSum.tripletSumWithoutSorting(new int[]{0, 3}, 6)));
+        check("no sort [1,1] t=3", new int[][]{}, sortedTriplets(TripletSum.tripletSumWithoutSorting(new int[]{1, 1}, 3)));
+        check("no sort [2,2,2] t=7", new int[][]{}, sortedTriplets(TripletSum.tripletSumWithoutSorting(new int[]{2, 2, 2}, 7)));
+        check("no sort [1,2,4] t=6 (element twice -> none)", new int[][]{}, sortedTriplets(TripletSum.tripletSumWithoutSorting(new int[]{1, 2, 4}, 6)));
+        check("no sort [0,0,0,0,0] t=1", new int[][]{}, sortedTriplets(TripletSum.tripletSumWithoutSorting(new int[]{0, 0, 0, 0, 0}, 1)));
+        check("no sort [MAX,MAX,1,0] t=MAX (overflow)", new int[][]{},
+                sortedTriplets(TripletSum.tripletSumWithoutSorting(new int[]{Integer.MAX_VALUE, Integer.MAX_VALUE, 1, 0}, Integer.MAX_VALUE)));
+        check("no sort [MIN,MIN,-1,0] t=MIN (overflow)", new int[][]{},
+                sortedTriplets(TripletSum.tripletSumWithoutSorting(new int[]{Integer.MIN_VALUE, Integer.MIN_VALUE, -1, 0}, Integer.MIN_VALUE)));
+
+        // непустые результаты
+        check("no sort [-1,0,1,2,-1,-4] t=0", new int[][]{{-1, -1, 2}, {-1, 0, 1}},
+                sortedTriplets(TripletSum.tripletSumWithoutSorting(new int[]{-1, 0, 1, 2, -1, -4}, 0)));
+        check("no sort [1,2,3] t=6", new int[][]{{1, 2, 3}},
+                sortedTriplets(TripletSum.tripletSumWithoutSorting(new int[]{1, 2, 3}, 6)));
+        check("no sort [-2,0,0,2,2] t=0", new int[][]{{-2, 0, 2}},
+                sortedTriplets(TripletSum.tripletSumWithoutSorting(new int[]{-2, 0, 0, 2, 2}, 0)));
+        check("no sort [0,0,0,0] t=0", new int[][]{{0, 0, 0}},
+                sortedTriplets(TripletSum.tripletSumWithoutSorting(new int[]{0, 0, 0, 0}, 0)));
+        check("no sort [-1,0,1,2,-1,-4] t=3", new int[][]{{0, 1, 2}},
+                sortedTriplets(TripletSum.tripletSumWithoutSorting(new int[]{-1, 0, 1, 2, -1, -4}, 3)));
+        check("no sort [-4,-1,-1,0,1,2] t=-5", new int[][]{{-4, -1, 0}},
+                sortedTriplets(TripletSum.tripletSumWithoutSorting(new int[]{-4, -1, -1, 0, 1, 2}, -5)));
+        check("no sort [1,1,1,1] t=3", new int[][]{{1, 1, 1}},
+                sortedTriplets(TripletSum.tripletSumWithoutSorting(new int[]{1, 1, 1, 1}, 3)));
+        check("no sort [1,-1,1,-1,0,0] t=0 (duplicates give no extra triplets)", new int[][]{{-1, 0, 1}},
+                sortedTriplets(TripletSum.tripletSumWithoutSorting(new int[]{1, -1, 1, -1, 0, 0}, 0)));
+        check("no sort [-1,-1,-1,2,2,2,0,0,0] t=0", new int[][]{{-1, -1, 2}, {0, 0, 0}},
+                sortedTriplets(TripletSum.tripletSumWithoutSorting(new int[]{-1, -1, -1, 2, 2, 2, 0, 0, 0}, 0)));
+        check("no sort [-5,-4,-3,-2,-1] t=-12", new int[][]{{-5, -4, -3}},
+                sortedTriplets(TripletSum.tripletSumWithoutSorting(new int[]{-5, -4, -3, -2, -1}, -12)));
+        check("no sort [3,3,-6] t=0", new int[][]{{-6, 3, 3}},
+                sortedTriplets(TripletSum.tripletSumWithoutSorting(new int[]{3, 3, -6}, 0)));
+        check("no sort [1,1,1] t=3", new int[][]{{1, 1, 1}},
+                sortedTriplets(TripletSum.tripletSumWithoutSorting(new int[]{1, 1, 1}, 3)));
+        check("no sort [-4,-1,0,1,2,-1] t=-5 (shuffled)", new int[][]{{-4, -1, 0}},
+                sortedTriplets(TripletSum.tripletSumWithoutSorting(new int[]{-4, -1, 0, 1, 2, -1}, -5)));
+
+        // каждая тройка по возрастанию + входной массив не изменён
+        var shuffledInput = new int[]{-1, 0, 1, 2, -1, -4};
+        var shuffledCopy = shuffledInput.clone();
+        var shuffledResult = TripletSum.tripletSumWithoutSorting(shuffledInput, 0);
+        check("no sort -> every triplet ascending", true, allAscending(shuffledResult));
+        check("no sort -> input array not modified", true, Arrays.equals(shuffledCopy, shuffledInput));
+
+        // перекрёстная проверка со сорт-версией: результаты должны совпадать, порядок игнорируется
+        var random = new Random(20261222L);
+        var crossOk = true;
+        var crossCase = "";
+        for (int k = 0; k < 20_000; k++) {
+            var arr = new int[random.nextInt(9)];
+            for (int i = 0; i < arr.length; i++) arr[i] = random.nextInt(11) - 5;
+            var t = random.nextInt(13) - 6;
+            var expected = sortedTriplets(TripletSum.tripletSum(arr, t));
+            var actual = sortedTriplets(TripletSum.tripletSumWithoutSorting(arr, t));
+            if (!Arrays.deepEquals(expected, actual)) {
+                crossOk = false;
+                crossCase = Arrays.toString(arr) + " t=" + t + ": expected " + Arrays.deepToString(expected)
+                        + " but was " + Arrays.deepToString(actual);
+                break;
+            }
+        }
+        if (!crossOk) System.out.println("     first mismatch in 20000 random arrays: " + crossCase);
+        check("no sort matches tripletSum on 20000 random arrays", true, crossOk);
 
         System.out.println("== Sudoku (fixed) ==");
         String[] valid = {
