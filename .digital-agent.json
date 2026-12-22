@@ -1,0 +1,8 @@
+{
+  "commitTemplate": "[{task}]: {message}",
+  "branchTemplate": "{type}/{task}",
+  "taskPattern": "\\[([A-Z]+-\\d+)\\]",
+  "commitLanguage": "ru",
+  "commitBody": true,
+  "commitRules": ""
+}
