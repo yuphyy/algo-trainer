@@ -81,4 +81,28 @@ public class LinkedListTasks {
         return dummy.next;
     }
 
+    /**
+     * Returns the head of the merged list. Nodes from {@code first} take precedence on ties.
+     * Both lists must be sorted in ascending order and must not share nodes.
+     * Both are modified in place. A null head represents an empty list.
+     */
+    public static ListNode mergeSorted(ListNode first, ListNode second) {
+        var dummy = new ListNode(0, null);
+        var tail = dummy;
+
+        while (first != null && second != null) {
+            if (first.val <= second.val) {
+                tail.next = first;
+                first = first.next;
+            } else {
+                tail.next = second;
+                second = second.next;
+            }
+            tail = tail.next;
+        }
+
+        tail.next = first != null ? first : second;
+        return dummy.next;
+    }
+
 }
