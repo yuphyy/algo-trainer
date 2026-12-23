@@ -296,6 +296,20 @@ public class ReviewCheck {
         checkThrows("ragged board", IllegalArgumentException.class,
                 () -> Sudoku.solveSudoku(new int[][]{{1, 2, 3, 4}, {1, 2, 3}}));
 
+        System.out.println("== LinkedList removeNthFromEnd ==");
+        // поля ListNode закрыты для этого пакета, поэтому списки сравниваются по строковому виду
+        check("1,2,3,4,5 n=2 (middle node)", s(list(1, 2, 3, 5)), s(LinkedListTasks.removeNthFromEnd(list(1, 2, 3, 4, 5), 2)));
+        check("1,2,3,4,5 n=1 (last node)", s(list(1, 2, 3, 4)), s(LinkedListTasks.removeNthFromEnd(list(1, 2, 3, 4, 5), 1)));
+        check("1,2,3,4,5 n=5 (head)", s(list(2, 3, 4, 5)), s(LinkedListTasks.removeNthFromEnd(list(1, 2, 3, 4, 5), 5)));
+        check("1,2 n=1", s(list(1)), s(LinkedListTasks.removeNthFromEnd(list(1, 2), 1)));
+        check("1,2 n=2", s(list(2)), s(LinkedListTasks.removeNthFromEnd(list(1, 2), 2)));
+        check("1 n=1 (list becomes empty)", s(list()), s(LinkedListTasks.removeNthFromEnd(list(1), 1)));
+        check("7,7,8,7 n=2 (by position, not by value)", s(list(7, 7, 7)), s(LinkedListTasks.removeNthFromEnd(list(7, 7, 8, 7), 2)));
+        checkThrows("n=0", IllegalArgumentException.class, () -> LinkedListTasks.removeNthFromEnd(list(1, 2), 0));
+        checkThrows("n=-1", IllegalArgumentException.class, () -> LinkedListTasks.removeNthFromEnd(list(1, 2), -1));
+        checkThrows("n > length", IllegalArgumentException.class, () -> LinkedListTasks.removeNthFromEnd(list(1, 2), 3));
+        checkThrows("empty list n=1", IllegalArgumentException.class, () -> LinkedListTasks.removeNthFromEnd(null, 1));
+
         System.out.println("== Regression of untouched algorithms ==");
         check("TwoSum [2,7,11,15] t=9", new int[]{1, 0}, TwoSum.twoSum(new int[]{2, 7, 11, 15}, 9));
         check("TwoSum [3,3] t=6", new int[]{1, 0}, TwoSum.twoSum(new int[]{3, 3}, 6));
